@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="css/estilosInicio.css">
+    <link rel="stylesheet" href="modales/modales/css/estilosAyuda.css">
+    <link rel="stylesheet" href="css/animaciones/animacionesInicio.css">
+    <link rel="stylesheet" href="css/animaciones/animacion.css">
+    <link rel="stylesheet" href="css/estiloHistorico.css">
+    <link rel="stylesheet" href="modales/tienda/css/estiloTienda.css">
+    <link rel="stylesheet" href="modales/modales/css/estiloTablaPuntuacion.css">
+    <link rel="stylesheet" href="modales/modales/css/estiloSeguirjugando.css">
+    <link rel="stylesheet" href="css/nav/nav.css">
+    <link rel="stylesheet" href="css/nav/barrasSuperior.css">
+    <link rel="stylesheet" href="css/estiloModal.css">
+    <!-- <link rel="stylesheet" href="css/estilosPerfil.css"> -->
+    <title>MemoryStart ¡Pon a prueba tu memoria!</title>
+    <script defer src="js/aparecerTablas.js"></script>
+    <link rel="shortcut icon" href="img/iconos/segundoMemory.png">
+</head>
+
+<body>
+    <script>
+        function cerrarSesion() {
+            window.location.href = 'procesos/registrar/cerrar.php';
+        }
+    </script>
+    <div class="container-fuid" id="fluid">
+        <div class="animacion" id="loader">
+            <span class="loader"></span>
+        </div>
+        <div class="resources-bar">
+            <div class="resources-group">
+                <div class="resource blue-resource">
+                    <div class="icon blue-potion">⚡</div>
+                    <span class="count"  id="nivelp"></span>
+                </div>
+            </div>
+            <div class="resources-group">
+                <div class="resource gold-resource">
+                    <div class="icon coins"><img src="img/imagenesCabeza/estrella.png" alt="" width="20"></div>
+                    <span class="count" id="puntosAcumulados"></span>
+                </div>
+                <div class="resource red-resource">
+                    <div class="icon heart"><img src="img/imagenesCabeza/diamante.png" alt="" width="20"></div>
+                    <span class="count" id="diamantesAcumulados"></span>
+                </div>
+            </div>
+        </div>
+        <div class="circuloos">
+            <div class="circle green-circle"></div>
+            <div class="circle red-circle"></div>
+            <div class="circle blue-circle"></div>
+        </div>
+        <div class="linea linea-izquierda">
+            <div class="circulo circulo-izquierda"></div>
+        </div>
+        <div class="linea linea-derecha">
+            <div class="circulo circulo-derecha"></div>
+        </div>
+        <div id="contenedor">
+            <div id="nombre"></div>
+            <div id="contenido">
+                <img src="img/iconos/nuevoMemory.png" alt="logoMemory" class="logoInicio loguito">
+                <div id="jugar">
+                    <a href="animacionConf.html"><img src="img/iconos/play.png" alt="" class="play zoom" id="play"></a>
+                </div>
+            </div>
+            <div class="robot">
+                <div class="burbuja_texto">
+                    <button type="button" class="btn-close cerrarMensaje"></button>
+                    <div id="texto"></div>
+                    <a href="">Jugar con amigos</a><br>
+                    <a href="" data-bs-toggle="modal" data-bs-target="#exampleModal-ayuda">¿Cómo jugar?</a><br>
+                    <a href="login.html">Iniciar Sesión</a>
+                </div>
+                <style>
+                    .imagenV {
+                        transition: transform 1s;
+                    }
+                </style>
+                <img src="img/iconos/2.png" alt="" class="mostrarMensaje imagenV">
+            </div>
+        </div>
+        
+    
+        <script src="js/session.js"></script>
+        <script src="js/pantalla.js"></script>
+        
+
+        <script>
+            function actualizarDatosUsuario() {
+                fetch("procesos/puntuacion/obtenerdatosusuario.php")
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('puntosAcumulados').textContent =  data.datos.puntosacumulados;
+                        document.getElementById('diamantesAcumulados').textContent =  data.datos.diamantes;
+                        document.getElementById('nivelp').textContent = 'NIVEL  '+ data.datos.nivel;
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+            }
+            
+            // Actualizar al cargar la página
+            actualizarDatosUsuario();
+            
+            // Actualizar después de registrar nueva puntuación
+            function enviarPuntuacion(puntajeTotal, tiempoPromedio, totalRubis) {
+                const arrPuntos = {
+                    puntajeTotal: puntajeTotal,
+                    tiempoPromedio: tiempoPromedio,
+                    totalRubis: totalRubis,
+                };
+            
+                fetch("../../procesos/puntuacion/recibirPuntuacion.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(arrPuntos),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        console.log('Datos procesados correctamente:', data.datos);
+                        // Actualizar los divs después de registrar nueva puntuación
+                        actualizarDatosUsuario();
+                    } else {
+                        alert(data.mensaje || 'Error al procesar los datos');
+                    }
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                });
+            }
+            </script>
+            
+        <!-- <script src="js/playJson.js"></script> -->
+        <script src="js/inicio/movimiento.js"></script>
+        <script src="modales/modales/js/overlayModal.js"></script>
+        <script src="bootstrap/js/bootstrap.js"></script>
+        <script src="modales/modales/js/mapa.js"></script>
+        <script src="js/animaciones/animacion.js"></script>
+        <script src="modales/tienda/js/comprat.js"></script>
+        <script src="js/perfil/fotosperfil.js"></script>
+        <script src="js/nabar/nabar.js"></script>
+        <script src="js/ranking.js"></script>
+        <script src="js/historico.js"></script>
+        <script src="procesos/perfil/js/datosPerfil.js"></script>
+        <script src="procesos/perfil/js/mostrar.js"></script>
+        <script src="js/session.js"></script>
+        <script src="js/pantalla.js"></script>
+
+        <script type="module" src="sonidos/sonidos.js"></script>
+        <script type="module" src="sonidos/eventosSonidos.js"></script>
+        <script src="salaChat/QR/QR-libreria.js"></script>
+        <script src="js/QR_index.js"></script>
+
+</body>
+
+</html>
+

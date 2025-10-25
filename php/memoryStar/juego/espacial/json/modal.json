@@ -1,0 +1,36 @@
+{
+    "infoModal":{
+        "Muerte": {
+            "id":"modal",
+            "texto":"¿Te quedaste sin oxígeno?",
+            "body":"Compra 7 por solo 1$",
+            "Ddisponibles":"Diamantes disponibles:",
+            "idDiamantes":"diamantes",
+            "idTemporizador":"temporizador",
+            "idOxigeno":"comprarOxigeno"
+        },
+        "partesNave": [
+            {
+                "ids":"modalObjeto1",
+                "texto": "Felicidades, has recolectado las alas."
+            },
+            {
+                "ids":"modalObjeto2",
+                "texto": "Felicidades, has recolectado los propulsores."
+            },
+            {
+                "ids":"modalObjeto3",
+                "texto": "Felicidades, has recolectado la cabina."
+            },
+            {
+                "ids":"modalObjeto4",
+                "texto": "Felicidades, has recolectado la dorsal."
+            }
+        ],
+        "redireccion":{
+            "id":"modalRedireccion",
+            "texto":"A continuación serás redirigido a la siguiente fase del juego. ¿Estás listo para la siguiente aventura?",
+            "id2":"aceptarRedireccion"
+        }
+    }
+}

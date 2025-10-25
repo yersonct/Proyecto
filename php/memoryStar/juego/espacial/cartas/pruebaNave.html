@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="css/armarNave.css">
+    <link rel="stylesheet" href="../../../css/nav/nav.css">
+    <link rel="stylesheet" href="css/tablaNave.css">
+
+</head>
+
+
+
+<body style="background-image: url('../../../img/fondos/fondoArma1.jpeg');
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: cursive;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+;">
+    
+    <div class="modal fade" id="perdioo" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content contenedorTsolo">
+                <div class="tituloTsolo">¡Perdiste!</div>
+                <div class="contenedorTsoloInterior">
+                    <div class="contenedor-estrellas">
+                        <img src="../../../modales/modales/img/tablas/perdio.png" class="x" alt="">
+                        <img src="../../../modales/modales/img/tablas/perdio.png" class="x" alt="">
+                        <img src="../../../modales/modales/img/tablas/perdio.png" class="x" alt="">
+                    </div>
+                    <div class="puntaje-total">
+                        0pts
+                    </div>
+                    <div class="contenedor-puntaje" id="tiempoFin">
+                        Tiempo:
+                        <!-- Aquí se debe insertar el valor de 'tiempoPromedio' -->
+                        20s
+                    </div>
+                    <div class="contenedor-puntaje">
+                        <div id="diamantesFin"></div>
+                    </div>
+                    <!-- <div class="col-12 row contenedor-info">
+                    <div class="col-6 usuarioPerfill">
+                        <img src="modales/modales/img/tablas/fotouser.png" alt="" style="width: 16px;">
+                    </div>
+                    <div class="col-3" id="tiempoFin">
+                        0s
+                    </div>
+                    <div class="col-3" id="puntosFin">
+                        
+                        0pts
+                    </div>
+                </div> -->
+                </div>
+                <div class="contenedor-botonTsolo">
+                    <button class="botonTsolo" id="perdiste">
+                        Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nave" id="main-content">
+        <div id="tiempo">00:15</div>
+        <h1 class="titulo-nave">Ordena las partes de la nave</h1>
+        <div class="holis">
+            <div class="contenedor-armar">
+                <img src="img/nave.png" alt="">
+            </div>
+
+            <div class="contenedor-nave" id="lista1">
+                <div class="cuadro" data-id="0">
+                    CABINA
+                </div>
+                <div class="cuadro" data-id="1">
+                    DORSAL
+                </div>
+                <div class="cuadro" data-id="2">
+                    PROPULSOR
+                </div>
+                <div class="cuadro" data-id="3">
+                    ALAS
+                </div>
+
+            </div>
+            <button id="verificar">VERIFICAR</button>
+        </div>
+
+    </div>
+    <div id="loader" class="loader" style="display: none;"></div>
+    <!-- Modal de Bootstrap -->
+    <div class=" position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 1050;">
+        <div class="toast align-items-center text-white bg-dark border-0 w-100" id="resultadoToast" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div id="toastMessage" class="toast-body text-center fw-bold">
+                    <!-- El mensaje dinámico se insertará aquí -->
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- <script src="../../../js/session.js"></script> -->
+    <script src="js/Sortable.min.js"></script>
+    <script src="js/armarNave.js"></script>
+    <script src="../bootstrap/js/bootstrap.js"></script>
+    <script src="js/cartas.js"></script>
+
+</body>
+
+</html>

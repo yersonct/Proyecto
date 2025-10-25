@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>juego Cartas</title>
+    <!-- <link rel="stylesheet" href="css/estilosEncabezado.css"> -->
+    <link rel="stylesheet" href="css/nav/nav.css">
+    <link rel="stylesheet" href="juego/espacial/cartas/css/estilosCartas.css">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="css/animaciones/animacion.css">
+    <link rel="stylesheet" href="juego/espacial/cartas/css/tablaCartas.css">
+    <link rel="stylesheet" href="modales/modales/css/estiloSeguirjugando.css">
+    <link rel="stylesheet" href="css/salir/salir.css">
+
+    <link rel="shortcut icon" href="img/iconos/segundoMemory.png">
+
+</head>
+
+<style>
+    body {
+        background-image: url('juego/espacial/cartas/img/er.png');
+    }
+</style>
+
+<body>
+    <img src="../../img/iconos/pCompleta3.png" alt="pp" id="pCompleta" style="position: absolute;
+        width: 10vh;
+        height: auto;
+        top: 40%;
+        right: 1%;
+        ">
+    <div class="game-start-message">
+        ¡Prepárate, la aventura está a punto de comenzar!
+    </div>
+    <div class="game-start-message">
+        Felicidades, haz completado la primera fase
+    </div>
+    <div class="modalRedirigir" id="modalInicio">
+        <div class="character">
+            <!-- Puedes reemplazar esto con una imagen del personaje -->
+            <img src="img/iconos/2.png" alt="" class="mostrarMensaje imagenV">
+        </div>
+        <div class="text-section">
+            <div id="modalBody">
+                <h3>¡Bienvenido, explorador!</h3>
+                Tu misión es encontrar las cartas que contienen pistas esenciales para
+                ensamblar una nave espacial. Cada pareja de cartas que encuentres te acercará a tu objetivo.
+            </div>
+            <div class="botones">
+                <button type="button" class="omitir">Omitir</button>
+                <div class="siguiente">
+                    <button type="button" class="btn" id="nextButton">
+                        <span>Siguiente</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modalRedirigir" id="segundaRonda">
+        <div class="character">
+            <!-- Puedes reemplazar esto con una imagen del personaje -->
+            <img src="img/iconos/2.png" alt="" class="mostrarMensaje imagenV">
+        </div>
+        <div class="text-section">
+            <div id="modalBody">
+                <h3>¡Felicidades!</h3>
+                Haz encontrado el orden correcto, ahora puedes ponerte en marcha para buscar las partes de la nave
+                espacial, ¡Recuerda el orden correcto!
+            </div>
+            <div class="botones">
+                <div class="siguiente">
+                    <button type="button" class="btn" id="nextButton">
+                        <span>Aceptar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Button trigger modal -->
+
+
+    <!-- Modal -->
+
+    <!-- <div class="modal-content" id="staticBackdrop">
+        <div class="modal-header">
+            <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <div id="puntosFin"></div>
+            <div id="diamantesFin"></div>
+            <div id="tiempoFin"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary" id="siguiente">Understood</button>
+        </div>
+    </div> -->
+
+    <div class="modal fade" id="staticBackdrop" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content contenedorTsolo">
+                <div class="tituloTsolo">¡Ronda Completada!</div>
+                <div class="contenedorTsoloInterior">
+                    <div class="contenedor-estrellas">
+                        <img src="modales/modales/img/tablas/Star.png" class="star" alt="">
+                        <img src="modales/modales/img/tablas/Star.png" class="star" alt="">
+                        <img src="modales/modales/img/tablas/Star.png" class="star" alt="">
+                    </div>
+                    <div class="puntaje-total" id="puntosFin">
+                        <!-- Aquí se debe insertar el valor de 'puntajeTotal' -->
+                        0
+                    </div>
+                    <div class="contenedor-puntaje" id="tiempoFin">
+                        Tiempo:
+                        <!-- Aquí se debe insertar el valor de 'tiempoPromedio' -->
+                        0s
+                    </div>
+                    <div class="contenedor-puntaje">
+                        <div id="diamantesFin"></div>
+                    </div>
+                    <!-- <div class="col-12 row contenedor-info">
+                        <div class="col-6 usuarioPerfill">
+                            <img src="modales/modales/img/tablas/fotouser.png" alt="" style="width: 16px;">
+                        </div>
+                        <div class="col-3" id="tiempoFin">
+                            0s
+                        </div>
+                        <div class="col-3" id="puntosFin">
+                            
+                            0pts
+                        </div>
+                    </div> -->
+                </div>
+                <div class="contenedor-botonTsolo">
+                    <button class="botonTsolo" id="siguiente">
+                        Siguiente
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="perdioo" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true"
+        data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content contenedorTsolo">
+                <div class="tituloTsolo">¡Perdiste!</div>
+                <div class="contenedorTsoloInterior">
+                    <div class="contenedor-estrellas">
+                        <img src="modales/modales/img/tablas/perdio.png" class="x" alt="">
+                        <img src="modales/modales/img/tablas/perdio.png" class="x" alt="">
+                        <img src="modales/modales/img/tablas/perdio.png" class="x" alt="">
+                    </div>
+                    <div class="puntaje-total">
+                        0pts
+                    </div>
+                    <div class="contenedor-puntaje" id="tiempoFin">
+                        Tiempo:
+                        <!-- Aquí se debe insertar el valor de 'tiempoPromedio' -->
+                        30s
+                    </div>
+                    <div class="contenedor-puntaje">
+                        <div id="diamantesFin"></div>
+                    </div>
+                    <!-- <div class="col-12 row contenedor-info">
+                        <div class="col-6 usuarioPerfill">
+                            <img src="modales/modales/img/tablas/fotouser.png" alt="" style="width: 16px;">
+                        </div>
+                        <div class="col-3" id="tiempoFin">
+                            0s
+                        </div>
+                        <div class="col-3" id="puntosFin">
+                            
+                            0pts
+                        </div>
+                    </div> -->
+                </div>
+                <div class="contenedor-botonTsolo">
+                    <button class="botonTsolo" id="nuevo">
+                        Jugar de Nuevo
+                    </button>
+                    <button class="botonTsolo" id="perdiste">
+                        Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <nav class="nav flex-column apartado-iconos">
+        <img id="controlMusica" src="img/iconos/musicaApagada.png" alt="Reproducir" class="iconos efectosIconos">
+        <img src="img/iconos/ajustesN.png" alt="Ajustes" class="iconos efectosIconos" data-bs-toggle="collapse"
+            data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+        <div class="collapse" id="collapseExample" style="width: 500%;">
+            <div class="card card-body color">
+                <div class="col-12 row">
+                    <div class="col-5">Música</div>
+                    <div class="col-6"><input type="range" class="secondary" id="volumenMusica" min="0" max="1"
+                            step="0.1" value="1"></div>
+                </div>
+                <div class="col-12 row">
+                    <div class="col-5">Sonido</div>
+                    <div class="col-6"><input type="range" id="volumenSonido" min="0" max="1" step="0.1" value="1">
+                    </div>
+                </div>
+                <button id="botonSilencio" class="btn btn-primary">Silenciar</button>
+            </div>
+    </nav>
+    <div class="container-fuid" id="fluid">
+        <!-- <div class="animacion" id="loader">
+            <span class="loader"></span>
+        </div> -->
+        <div class="juegoCartas" id="juegoCartas">
+            <h1 class="fire-title">Descubre el orden correcto</h1>
+
+            <div class="resources-bar">
+                <div class="resources-group">
+                </div>
+                <div class="resources-group">
+                    <div class="resource blue-resource" id="puntos-container">
+                        <div class="icon blue-potion"><img src="img/imagenesCabeza/estrella.png" alt="" width="20"></div>
+                        <div id="timer" class="tiempo">00:00:00</div>
+                    </div>
+                    <div id="tiempo"> 00:00:30</div>
+                    
+                </div>
+
+                <div class="resources-group">
+                    <div class="resource gold-resource" id="puntos-container">
+                        <div class="icon coins"><img src="img/imagenesCabeza/estrella.png" alt="" width="20"></div>
+                        <span class="count" id="puntos">01300</span>
+                    </div>
+                    <div class="resource red-resource" id="diamantes-container">
+                        <div class="icon heart"><img src="img/imagenesCabeza/diamante.png" alt="" width="20"></div>
+                        <span class="count" id="diamantes">02</span>
+                    </div>
+                    <div class="ronda-container">
+                        <h1 class="ronda" id="ronda">Ronda 1</h1>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="resources-group">
+                <div class="resource gold-resource" id="puntos-container">
+                    <div class="icon coins"><img src="img/imagenesCabeza/estrella.png" alt="" width="20"></div>
+                    <span class="count" id="puntos">01300</span>
+                </div>
+                <div class="resource red-resource" id="diamantes-container">
+                    <div class="icon heart"><img src="img/imagenesCabeza/diamante.png" alt="" width="20"></div>
+                    <span class="count" id="diamantes">02</span>
+                </div> -->
+        </div>
+        <div class="contenedorCabeza">
+            <img src="juego/espacial/cartas/img/vg.png" class="movable" alt="Imagen 1">
+            <img src="juego/espacial/cartas/img/luna.png" class="luna">
+            <div class="figuras">
+                <div class="figuras-arriba">
+                    <!-- <div class="rectangulo">
+                            <img src="img/imagenesCabeza/estrella.png" class="estrella">
+                            <div id="puntos-container">
+                                <span class="numero1" id="puntos">67</span>
+                            </div>
+
+                        <div class="rombo">
+                            <img src="img/imagenesCabeza/Polygon 1poligono.png" class="imgRombo" alt="">
+                            <span class="numeroRombo">Ronda 1</span>
+                        </div>
+                        <!-- <div class="rectangulo">
+                            <div id="diamantes-container">
+                                <span class="numero1" id="diamantes">67</span>
+                            </div>
+                            <img src="img/imagenesCabeza/diamante.png" class="estrella">
+                        </div> -->
+
+                </div>
+            </div>
+
+            <div class="contenerdorImagen">
+                <div class="contenedorCartas">
+                    <div class="carta" data-id="nave2">
+                        <div class="cara reverso">
+                            <img src="juego/espacial/cartas/img/nave2.png
+                                " class="imagen">
+                        </div>
+                        <div class="cara frente">
+                            <img src="juego/espacial/cartas/img/reverso.png" class="imagen" alt="Reverso">
+                        </div>
+                    </div>
+                    <div class="carta" data-id="planeta1">
+                        <div class="cara reverso">
+                            <img src="juego/espacial/cartas/img/planeta1.png
+                                " class="imagen">
+                        </div>
+                        <div class="cara frente">
+                            <img src="juego/espacial/cartas/img/reverso.png" class="imagen" alt="Reverso">
+                        </div>
+                    </div>
+                    <div class="carta" data-id="planeta2">
+                        <div class="cara reverso">
+                            <img src="juego/espacial/cartas/img/planeta2.png" class="imagen">
+                        </div>
+                        <div class="cara frente">
+                            <img src="juego/espacial/cartas/img/reverso.png" class="imagen" alt="Reverso">
+                        </div>
+                    </div>
+
+
+                    <div class="carta" data-id="lunita">
+                        <div class="cara reverso">
+                            <img src="juego/espacial/cartas/img/lunita.png" class="imagen">
+                        </div>
+                        <div class="cara frente">
+                            <img src="juego/espacial/cartas/img/reverso.png" class="imagen" alt="Reverso">
+                        </div>
+                    </div>
+
+                    <div class="carta" data-id="nave2">
+                        <div class="cara reverso">
+                            <img src="juego/espacial/cartas/img/nave2.png
+                            " class="imagen">
+                        </div>
+                        <div class="cara frente">
+                            <img src="juego/espacial/cartas/img/reverso.png" class="imagen" alt="Reverso">
+                        </div>
+                    </div>
+
+                    <div class="carta" data-id="planeta1">
+                        <div class="cara reverso">
+                            <img src="juego/espacial/cartas/img/planeta1.png
+                            " class="imagen">
+                        </div>
+                        <div class="cara frente">
+                            <img src="juego/espacial/cartas/img/reverso.png" class="imagen" alt="Reverso">
+                        </div>
+                    </div>
+                    <div class="carta" data-id="planeta2">
+                        <div class="cara reverso">
+                            <img src="juego/espacial/cartas/img/planeta2.png" class="imagen">
+                        </div>
+                        <div class="cara frente">
+                            <img src="juego/espacial/cartas/img/reverso.png" class="imagen" alt="Reverso">
+                        </div>
+                    </div>
+                    <div class="carta" data-id="lunita">
+                        <div class="cara reverso">
+                            <img src="juego/espacial/cartas/img/lunita.png" class="imagen">
+                        </div>
+                        <div class="cara frente">
+                            <img src="juego/espacial/cartas/img/reverso.png" class="imagen" alt="Reverso">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overlay"></div>
+
+            <!-- Tarjeta principal -->
+
+            <div class="modal" id="mostrarParte">
+                <div class="modal-dialog mensajePistas">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <div id="titulo1"></div>
+                            <strong id="mensajeTexto1"></strong>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="contenedor-salir" id="Content-salir">
+
+        </div>
+
+    </div>
+
+    </div>
+    <script src="js/modalSalir/modalSalir.js"></script>
+    <script src="js/inicio/movimiento.js"></script>
+    <script src="puntos/prueba.js"></script>
+    <script src="js/session.js"></script>
+    <script type="module" src="js/modaleCartas.js"></script>
+    <script src="bootstrap/js/bootstrap.js"></script>
+    <scrip src="js/animaciones/animacion.js">
+        </script>
+        <script type="module" src="sonidos/sonidos.js"></script>
+        <script type="module" src="sonidos/eventosSonidos.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,351 @@
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  touch-action: none;
+}
+.contenedor-arrastrar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100vh; /* Ocupa toda la altura de la pantalla */
+  padding: 0;
+}
+.textoArrastrar {
+  top: 1%;
+  position: absolute;
+  text-align: left;
+  font-family: Comic Sans MS;
+  font-weight: bold;
+  font-size: 4.6vh;
+  color: #e3d8ed;
+  text-shadow: -1px 0 #414d68, 0 1px #414d68, 1px 0 #414d68, 0 -1px #414d68,
+    -2px 2px 0 #414d68, 2px 2px 0 #414d68, 1px 1px #414d68, 2px 2px #414d68,
+    3px 3px #414d68, 4px 4px #414d68, 5px 5px #414d68, 6px 6px #414d68,
+    7px 7px #414d68;
+}
+.tiempo {
+  position: absolute;
+  top: 5%;
+  right: 5%; /* Cambiado de left: 80% para mejor responsividad */
+  color: #ffffff;
+  font-size: 2rem;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #2193b0, #6dd5ed);
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Efecto hover */
+.tiempo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Estilo para el texto "TIEMPO:" */
+.tiempo::before {
+  content: "⏱";
+  font-size: 1.8rem;
+  margin-right: 8px;
+}
+
+/* Medias queries para responsividad */
+@media (max-width: 768px) {
+  .tiempo {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-height: 480px) {
+  .tiempo {
+    font-size: 1rem;
+    padding: 8px 15px;
+  }
+}
+.puntos {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  color: white;
+  font-size: 5vh;
+  z-index: 1;
+}
+
+.countdown-container {
+  position: absolute;
+  top: 6%;
+  left: 4%;
+  width: 20%;
+  height: 5%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Barra de progreso */
+.countdown-bar {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #4481eb 0%,
+    #04befe 100%
+  );
+  transition: width 1s linear;
+  box-shadow: 0 0 15px rgba(68, 129, 235, 0.4);
+}
+
+/* Efecto de brillo en la barra */
+.countdown-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: shine 2s infinite;
+}
+
+/* Texto del contador */
+.countdown-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2.5vh;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  font-family: 'Arial', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* Animación del efecto de brillo */
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Estados de la barra */
+.countdown-bar[style*="width: 100%"] {
+  background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+}
+
+#contenedor-imagen img {
+  height: 100vh;
+  object-fit: cover;
+  user-select: none; /* Evita la selección de la imagen */
+  pointer-events: none;
+}
+#salir img{
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  width: 10vh;
+  height: auto;
+  cursor: pointer;
+}
+
+.objetos {
+  position: absolute;
+  user-select: none;
+  cursor: pointer;
+  margin: 5px;
+  object-fit: cover;
+  z-index: 1;
+}
+.caja {
+  position: absolute;
+  height: 25vh;
+  top: 72%;
+  left: 45%;
+  margin: 5px;
+  object-fit: cover;
+}
+#objeto1 {
+  height: 8vh;
+  top: 88%;
+  left: 30%;
+}
+
+#objeto2 {
+  height: 7vh;
+  top: 88%;
+  left: 40%;
+}
+#objeto3 {
+  height: 7.6vh;
+  top: 88%;
+  left: 50%;
+}
+#objeto4 {
+  height: 4vh;
+  top: 88%;
+  left: 60%;
+}
+#objeto5 {
+  height: 7vh;
+  top: 88%;
+  left: 70%;
+}
+#objeto6 {
+  height: 5vh;
+  top: 79%;
+  left: 40%;
+}
+#objeto7 {
+  height: 8vh;
+  top: 79%;
+  left: 50%;
+}
+#objeto8 {
+  height: 6.5vh;
+  top: 79%;
+  left: 60%;
+}
+
+.dropzone {
+  width: 10vh; /* Ajusta el tamaño de las dropzones según tus objetos */
+  height: 8vh;
+  border: 2px dashed #fff;
+  position: absolute;
+  z-index: 1; /* Para que estén encima de la imagen principal */
+}
+
+/* Posiciona las dropzones donde desees que los objetos vayan */
+.posicion1 {
+  top: 25vh;
+  left: 64vw;
+}
+
+.posicion2 {
+  top: 50vh;
+  left: 18vw;
+}
+
+.posicion3 {
+  top: 25vh;
+  left: 25vw;
+}
+
+.posicion4 {
+  top: 52vh;
+  left: 41vw;
+}
+
+.posicion5 {
+  top: 51vh;
+  left: 54vw;
+}
+.posicion6 {
+  top: 80vh;
+  left: 79vw;
+}
+.posicion7 {
+  top: 51vh;
+  left: 66vw;
+}
+.posicion8 {
+  top: 23vh;
+  left: 32vw;
+}
+.drag {
+  box-shadow: 10px #014dff;
+}
+
+#verificarBtn {
+  position: absolute;
+  top: 12%;
+  left: 45%;
+  z-index: 10;
+
+  background: linear-gradient(to bottom, #4a90e2, #357ab7);
+  border: 3px solid #ffffff;
+  border-radius: 25px;
+  color: #f1f1f1;
+  font-size: 4vh;
+  font-family: "Roboto", Arial, sans-serif;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#verificarBtn:hover {
+  background: linear-gradient(to bottom, #357ab7, #4a90e2);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Estilo para las dropzones cuando un objeto está sobre ellas */
+.dropzone-highlight {
+  background-color: rgba(0, 242, 255, 0.5); /* Color de fondo verde cuando hay un objeto sobre la dropzone */
+}
+
+/* Clase para indicar que el objeto puede ser soltado */
+/* .can-drop {
+  border: 2px solid #00ff00; 
+} */
+
+.dropzone-highlight-temp {
+  background-color: rgba(
+    255,
+    255,
+    0,
+    0.5
+  ); /* Color amarillo semitransparente */
+  border: 2px solid #ff0000; /* Borde rojo para resaltar */
+}
+.bien{
+  border: 2px solid #33ff00;
+}
+.mal{
+  border: 2px solid #ff0000;
+}
+
+
+@media only screen and (max-width: 1024px) and (orientation: landscape) {
+  .dropzone {
+    width: 8vh; /* Ajusta el tamaño de las dropzones según tus objetos */
+    height: 8vh;
+    /* Para que estén encima de la imagen principal */
+  }
+}
+@media (max-height:450px){
+  #verificarBtn{
+    padding: 0.2rem 0.5rem;
+  }
+}
